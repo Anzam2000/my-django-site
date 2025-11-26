@@ -1,0 +1,313 @@
+{% extends 'saitapp/base.html' %}
+{% load static %}
+{% block content %}
+    <!-- Секция героя -->
+    <section class="hero">
+        <div class="hero-content">
+
+            <h2>Наконец-то, мы женимся!</h2>
+            <div class="names">Глеб & Эльвина</div>
+            <h3 class="date">20 июня 2026 года</h3>
+            <h3 class="invite-text">Дорогие друзья и родные!</h3>
+            <h3 class="invite-text">Приглашаем вас на наш праздник и будем рады провести это время вместе и создать незабываемые впечатления</h3>
+        </div>
+    </section>
+
+    <!-- Секция информации -->
+    <section class="info-section">
+
+    <div class="container">
+        <div class="container">
+            <h2>Наша история</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <i class="fas fa-heart"></i>
+                    <h3>Наша любовь</h3>
+                    <p>Мы встретились 9 лет назад и с тех пор не расставались. Наша любовь прошла проверку временем и теперь мы готовы связать наши судьбы навсегда.</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-ring"></i>
+                    <h3>Предложение</h3>
+                    <p>Глеб сделал предложение Эльвине во время путешествия на Алтае, на вершине горы Актру. Это был самый запоминающийся момент в нашей жизни.</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-glass-cheers"></i>
+                    <h3>Наше будущее</h3>
+                    <p>После свадьбы мы планируем отправиться в медовый месяц, а затем начать обустраивать семейное гнёздышко.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция таймера -->
+    <section class="timer-section">
+        <div class="container">
+            <h2>До нашей свадьбы осталось</h2>
+            <div class="timer">
+                <div class="timer-item">
+                    <div class="timer-number" id="days">000</div>
+                    <div class="timer-label">дней</div>
+                </div>
+                <div class="timer-item">
+                    <div class="timer-number" id="hours">00</div>
+                    <div class="timer-label">часов</div>
+                </div>
+                <div class="timer-item">
+                    <div class="timer-number" id="minutes">00</div>
+                    <div class="timer-label">минут</div>
+                </div>
+                <div class="timer-item">
+                    <div class="timer-number" id="seconds">00</div>
+                    <div class="timer-label">секунд</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   <!-- Секция тайминга -->
+<section class="timing-section">
+        <div class="container">
+            <h2>Программа дня</h2>
+            <div class="timeline-vertical"> <!-- ДОБАВЬТЕ ЭТОТ КОНТЕЙНЕР -->
+                <div class="timeline-item" data-delay="200">
+                    <div class="timeline-time">15:30 —</div>
+                    <div class="timeline-content">
+                        <h3>Welcome-фуршет</h3>
+                        <p>Легкие закуски и общение перед церемонией</p>
+                    </div>
+                </div>
+                <div class="timeline-item" data-delay="400">
+                    <div class="timeline-time">16:00 —</div>
+                    <div class="timeline-content">
+                        <h3>Церемония</h3>
+                        <p>Торжественное бракосочетание под открытым небом</p>
+                    </div>
+                </div>
+                <div class="timeline-item" data-delay="600">
+                    <div class="timeline-time">17:00 —</div>
+                    <div class="timeline-content">
+                        <h3>Банкет</h3>
+                        <p>Праздничный ужин, тосты и поздравления</p>
+                    </div>
+                </div>
+                <div class="timeline-item" data-delay="800">
+                    <div class="timeline-time">23:00 —</div>
+                    <div class="timeline-content">
+                        <h3>Окончание праздника</h3>
+                        <p>Торт и прощание с гостями</p>
+                    </div>
+                </div>
+            </div> <!-- ЗАКРЫТ КОНТЕЙНЕР TIMELINE-VERTICAL -->
+        </div>
+    </section>
+</section>
+
+    <!-- Секция дресс-кода -->
+
+        <div class="container">
+            <h2>Дресс-код</h2>
+            <p style="text-align: center; margin-bottom: 40px;">
+Мы очень старались сделать праздник красивым и будем рады, если в своих нарядах вы поддержите цветовую гамму нашей свадьбы.
+</p><p style="text-align: center; margin-bottom: 40px;">
+Не бойтесь советоваться по поводу образов с невестой, она будет рада помочь вам в этом!
+</p>
+            <div class="dress-code-grid">
+                {% for image in dress_code_images %}
+                <div class="dress-code-item">
+                    <img src="{{ image.image.url }}" alt="{{ image.title }}" class="dress-code-img">
+                    <p>{{ image.description }}</p>
+                </div>
+                {% empty %}
+                <div class="dress-code-item">
+                    <img src="https://images.unsplash.com/photo-1591361878476-809bd1495e2c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Дресс-код для женщин" class="dress-code-img">
+                </div>
+                <div class="dress-code-item">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Дресс-код для мужчин" class="dress-code-img">
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+<!-- Секция подарков -->
+<section class="gifts-section">
+    <div class="container">
+        <h2>ВАЖНО</h2>
+        <div class="gifts-content">
+            <!-- Блок с текстом слева и фото справа -->
+            <div class="gift-item">
+                <div class="gift-text">
+                    <h3>Цветочные пожелания</h3>
+                    <p>Мы будем рады, если каждый гость принесет по одному цветку, который у него ассоциируется с невестой.</p>
+
+                    <h3>Подарки</h3>
+                    <p>Если хотите подарить нам ценный и нужный подарок, мы будем очень
+                       благодарны за вклад в бюджет нашей молодой семьи. Ваша поддержка
+                       поможет нам в осуществлении наших совместных планов и мечтаний.</p>
+                    <h3>Вопросы, пожелания, предложения</h3>
+                    <p>Если у вас возникли вопросы по организации мероприятия, можете обратиться к нашему организатору Веронике - она с радостью поможет вам!</p>
+<p><a href="https://t.me/veronika_shumatova">(нажми сюда, чтобы написать в телеграмме)</a></p>
+                    <p> тел. +7 923 531 8911</p>
+                </div>
+                <div class="gift-image">
+                    <img src="{% static 'images/gift-photo.jpg' %}"
+     alt="Подарки"
+     class="gift-img"
+     style="height: 700px; width: 100%; object-fit: cover;">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+    <!-- Секция карты -->
+<section class="map-section">
+    <div class="container">
+        <h2>Локация</h2>
+
+        <div class="location-content">
+            <!-- Фото слева -->
+            <div class="location-image">
+                <img src="{% static 'images/IMG_8215.jpg' %}" alt="Царские палаты" class="location-img">
+            </div>
+
+            <!-- Текст справа -->
+            <div class="location-text">
+                <h3>Царские палаты</h3>
+                <p>Ждём вас на нашем торжестве по адресу: Лесная ул., 3, Колмогорово, Кемеровская обл</p>
+                <p>Для Вашего удобства мы подготовили карту. <p>
+                  <p>  Надеемся, Вы легко найдете место проведения свадьбы</p>
+        <div class="map-container">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2182.123456789012!2d85.6373756!3d55.6530665!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x43279a589889df3b%3A0xae93bce6068b6d26!2z0J7RgtGC0LXQu9C10YYg0KbQtdGA0LrQsCDQv9Cw0LvRjNC0!5e0!3m2!1sru!2sru!4v1700000000000"
+                    width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+            </div>
+        </div>
+
+
+    </div>
+</section>
+
+ <!-- Секция формы -->
+<section class="form-section">
+
+    <div class="container">
+        <h2>Подтвердите участие</h2>
+        <div class="form-container">
+            {% if messages %}
+            <ul class="messages">
+                {% for message in messages %}
+                <li class="{{ message.tags }}">{{ message }}</li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+
+            <form method="post" id="rsvp-form">
+                {% csrf_token %}
+
+                <!-- Выводим ошибки формы -->
+                {% if form.errors %}
+                <div class="form-errors">
+                    {% for field in form %}
+                        {% for error in field.errors %}
+                            <div class="error">{{ error }}</div>
+                        {% endfor %}
+                    {% endfor %}
+                    {% for error in form.non_field_errors %}
+                        <div class="error">{{ error }}</div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                <!-- Имя и фамилия -->
+                <div class="form-group">
+                    {{ form.name.label_tag }}
+                    {{ form.name }}
+                    {% if form.name.errors %}
+                    <div class="field-error">{{ form.name.errors }}</div>
+                    {% endif %}
+                </div>
+
+                <!-- Email -->
+                <div class="form-group">
+                    {{ form.email.label_tag }}
+                    {{ form.email }}
+                    {% if form.email.errors %}
+                    <div class="field-error">{{ form.email.errors }}</div>
+                    {% endif %}
+                </div>
+
+                <!-- Присутствие -->
+                <div class="form-group">
+                    {{ form.attendance.label_tag }}
+                    <div class="radio-group">
+                        {% for choice in form.attendance %}
+                        <label class="radio-label">
+                            {{ choice.tag }}
+                            <span class="radio-custom"></span>
+                            <span class="radio-text">{{ choice.choice_label }}</span>
+                        </label>
+                        {% endfor %}
+                    </div>
+                    {% if form.attendance.errors %}
+                    <div class="field-error">{{ form.attendance.errors }}</div>
+                    {% endif %}
+                </div>
+
+                <!-- Напитки -->
+                <div class="form-group">
+                    {{ form.drink_choices.label_tag }}
+                    <div class="checkbox-subtitle">(возможно отметить несколько вариантов)</div>
+                    <div class="checkbox-group">
+                        {% for choice in form.drink_choices %}
+                        <label class="checkbox-label {% if choice.data.value == 'other' %}other-option{% endif %}">
+                            {{ choice.tag }}
+                            <span class="checkbox-custom"></span>
+                            <span class="checkbox-text">{{ choice.choice_label }}</span>
+                            {% if choice.data.value == 'other' %}
+                            {{ form.other_drink }}
+                            {% endif %}
+                        </label>
+                        {% endfor %}
+                    </div>
+                    {% if form.drink_choices.errors %}
+                    <div class="field-error">{{ form.drink_choices.errors }}</div>
+                    {% endif %}
+                </div>
+<div class="form-group">
+    {{ form.guest_count.label_tag }}
+    <div class="radio-group">
+        {% for choice in form.guest_count %}
+        <label class="radio-label">
+            {{ choice.tag }}
+            <span class="radio-custom"></span>
+            <span class="radio-text">{{ choice.choice_label }}</span>
+        </label>
+        {% endfor %}
+    </div>
+    {% if form.guest_count.errors %}
+    <div class="field-error">{{ form.guest_count.errors }}</div>
+    {% endif %}
+</div>
+                <!-- Сообщение -->
+                <div class="form-group">
+                    {{ form.message.label_tag }}
+                    {{ form.message }}
+                    {% if form.message.errors %}
+                    <div class="field-error">{{ form.message.errors }}</div>
+                    {% endif %}
+                </div>
+
+                <button type="submit" class="submit-btn">Отправить ответ</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+    <!-- Футер -->
+    <footer>
+        <div class="container">
+            <h2>С любовью, Глеб и Эльвина</h2>
+            <p>20 июня 2026 года</p>
+            <p>Автор сайта</p><p><a href="https://t.me/Eer0r_4o4">Замараев Андрей</a></p>
+        </div>
+    </footer>
+{% endblock %}
